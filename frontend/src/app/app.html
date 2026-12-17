@@ -25,7 +25,15 @@
       <div class="error" role="alert">{{ error() }}</div>
     }
 
-    <section class="estadisticas">
+    <div class="acciones">
+  <button (click)="abrirFormulario('cliente')">+ Nuevo cliente</button>
+  <button (click)="abrirFormulario('proyecto')">+ Nuevo proyecto</button>
+</div>
+
+@if (mensaje()) {
+  <div class="exito" role="status">{{ mensaje() }}</div>
+}
+<section class="estadisticas">
       <app-estadistica titulo="Total proyectos" [valor]="resumen().total" />
       <app-estadistica titulo="En progreso" [valor]="resumen().en_progreso" color="#0891b2" />
       <app-estadistica titulo="Finalizados" [valor]="resumen().finalizados" color="#059669" />
@@ -116,7 +124,12 @@
               <div [style.width.%]="p.progreso"></div>
             </div>
 
-            <label class="cambiar-estado">
+            <div class="acciones">
+  <button (click)="abrirFormulario('proyecto', p)">Editar proyecto</button>
+  <button (click)="abrirFormulario('entregable', p)">+ Entregable</button>
+  <button (click)="abrirFormulario('comentario', p)">+ Comentario</button>
+</div>
+<label class="cambiar-estado">
               Cambiar estado:
               <select [ngModel]="p.estado"
                 (ngModelChange)="cambiarEstado(p, $event)">
@@ -166,3 +179,144 @@
     <footer>FreeWorks - Gestion de proyectos freelance</footer>
   </main>
 </div>
+
+@if (formulario()) {
+  <div class="modal-fondo">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario">
+
+      <div class="modal-cabecera">
+        <h2 id="titulo-formulario">
+          @switch (formulario()) {
+            @case ('cliente') { Nuevo cliente }
+            @case ('proyecto') {
+              {{ proyectoId ? 'Editar proyecto' : 'Nuevo proyecto' }}
+            }
+            @case ('entregable') { Nuevo entregable }
+            @case ('comentario') { Nuevo comentario }
+          }
+        </h2>
+        <button type="button" class="secundario"
+          [disabled]="guardando()"
+          (click)="cerrarFormulario()">Cerrar</button>
+      </div>
+
+      <form #f="ngForm" (ngSubmit)="guardar()">
+
+        @if (formulario() === 'cliente') {
+          <label>Nombre del cliente
+            <input name="nombre" required maxlength="150"
+              [(ngModel)]="datosCliente.nombre">
+          </label>
+
+          <label>Correo electronico
+            <input name="correo" type="email" required email
+              [(ngModel)]="datosCliente.correo">
+          </label>
+        }
+
+        @if (formulario() === 'proyecto') {
+          <label>Cliente
+            <select name="cliente" required
+              [(ngModel)]="datosProyecto.cliente">
+              <option [ngValue]="0" disabled>Seleccionar cliente</option>
+              @for (c of clientes(); track c.id) {
+                <option [ngValue]="c.id">{{ c.nombre }}</option>
+              }
+            </select>
+          </label>
+
+          <label>Nombre del proyecto
+            <input name="nombre" required maxlength="200"
+              [(ngModel)]="datosProyecto.nombre">
+          </label>
+
+          <label>Descripcion
+            <textarea name="descripcion" required
+              [(ngModel)]="datosProyecto.descripcion"></textarea>
+          </label>
+
+          <label>Fecha de inicio
+            <input name="inicio" type="date" required
+              [(ngModel)]="datosProyecto.fecha_inicio">
+          </label>
+
+          <label>Fecha limite
+            <input name="limite" type="date" required
+              [(ngModel)]="datosProyecto.fecha_limite">
+          </label>
+
+          <label>Estado
+            <select name="estado" [(ngModel)]="datosProyecto.estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="finalizado">Finalizado</option>
+              <option value="atrasado">Atrasado</option>
+            </select>
+          </label>
+
+          <label>Prioridad
+            <select name="prioridad" [(ngModel)]="datosProyecto.prioridad">
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+        }
+
+        @if (formulario() === 'entregable') {
+          <label>Nombre del entregable
+            <input name="nombre" required maxlength="200"
+              [(ngModel)]="datosEntregable.nombre">
+          </label>
+
+          <label>Descripcion
+            <textarea name="descripcion" required
+              [(ngModel)]="datosEntregable.descripcion"></textarea>
+          </label>
+
+          <label>Fecha de entrega
+            <input name="fecha" type="date" required
+              [(ngModel)]="datosEntregable.fecha_entrega">
+          </label>
+
+          <label>Nombre del archivo (simulado)
+            <input name="archivo" maxlength="255"
+              placeholder="documento.pdf"
+              [(ngModel)]="datosEntregable.archivo">
+          </label>
+        }
+
+        @if (formulario() === 'comentario') {
+          <label>Autor
+            <input name="autor" required maxlength="150"
+              [(ngModel)]="datosComentario.autor">
+          </label>
+
+          <label>Comentario
+            <textarea name="contenido" required
+              [(ngModel)]="datosComentario.contenido"></textarea>
+          </label>
+        }
+
+        @if (errorFormulario()) {
+          <div class="error" role="alert">{{ errorFormulario() }}</div>
+        }
+
+        @if (f.invalid) {
+          <small>Completa correctamente todos los campos obligatorios.</small>
+        }
+
+        <div class="acciones">
+          <button type="submit" [disabled]="f.invalid || guardando()">
+            {{ guardando() ? 'Guardando...' : 'Guardar' }}
+          </button>
+
+          <button type="button" class="secundario"
+            [disabled]="guardando()"
+            (click)="cerrarFormulario()">Cancelar</button>
+        </div>
+
+      </form>
+    </section>
+  </div>
+}
