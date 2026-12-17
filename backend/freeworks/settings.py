@@ -122,3 +122,23 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
+# Configuracion de FreeWorks
+INSTALLED_APPS = list(dict.fromkeys(INSTALLED_APPS + [
+    'rest_framework',
+    'corsheaders',
+    'proyectos',
+]))
+
+if 'corsheaders.middleware.CorsMiddleware' not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, 'corsheaders.middleware.CorsMiddleware')
+
+LANGUAGE_CODE = 'es-cl'
+TIME_ZONE = 'America/Santiago'
+
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:4200',
+    'http://127.0.0.1:4200',
+    'http://localhost:8080',
+    'http://127.0.0.1:8080',
+]
