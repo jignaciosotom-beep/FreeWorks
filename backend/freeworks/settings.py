@@ -142,3 +142,10 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:8080',
     'http://127.0.0.1:8080',
 ]
+
+# Persistent SQLite database when running inside Docker.
+import os
+
+if os.path.isdir('/app/data'):
+    DATABASES['default']['NAME'] = '/app/data/db.sqlite3'
+
