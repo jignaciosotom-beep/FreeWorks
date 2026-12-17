@@ -1,0 +1,315 @@
+﻿:host {
+  display: block;
+}
+
+.cabecera {
+  background: #14243b;
+  color: white;
+  min-height: 70px;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marca {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.marca span {
+  color: #5eead4;
+}
+
+.usuario {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.distribucion {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+  background: #1e3049;
+  color: white;
+  width: 220px;
+  flex-shrink: 0;
+  padding: 28px 16px;
+}
+
+.menu-titulo {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.sidebar a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.sidebar a:hover {
+  background: #334e70;
+}
+
+.version {
+  margin-top: 40px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.bienvenida, .proyecto-cabecera, .progreso-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+h1, h2, h3 {
+  color: #14243b;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.alertas {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.alerta, .error {
+  padding: 12px;
+  margin: 8px 0;
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+  border-radius: 5px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 180px;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+input, select {
+  background: white;
+  color: #334155;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.secundario {
+  background: #64748b;
+}
+
+.proyecto {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000006;
+}
+
+.proyecto h3 {
+  margin-bottom: 4px;
+}
+
+.proyecto-cabecera p {
+  margin: 0;
+}
+
+.estado {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.en_progreso {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.finalizado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.atrasado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.metadatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #64748b;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+.progreso-titulo {
+  font-size: 13px;
+}
+
+.barra {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+
+.barra div {
+  height: 100%;
+  background: #059669;
+  transition: width .3s;
+}
+
+.cambiar-estado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+details {
+  border-top: 1px solid #e2e8f0;
+  padding: 14px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.entregable, .comentario {
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+small {
+  display: block;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.texto-rojo {
+  display: block;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.vacio, footer {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+}
+
+@media (max-width: 800px) {
+  .distribucion {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .menu-titulo, .version {
+    display: none;
+  }
+  main {
+    padding: 16px;
+  }
+  .bienvenida {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecera {
+    padding: 15px;
+  }
+  .usuario {
+    display: none;
+  }
+  .proyecto-cabecera {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .filtros > * {
+    width: 100%;
+  }
+}
