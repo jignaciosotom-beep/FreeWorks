@@ -2,7 +2,7 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8001:8000"
+      - "127.0.0.1:8001:8000"
     volumes:
       - freeworks_data:/app/data
     restart: unless-stopped
@@ -10,11 +10,12 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "8082:80"
+      - "127.0.0.1:8082:80"
     depends_on:
       - backend
     restart: unless-stopped
 
 volumes:
   freeworks_data:
+
 

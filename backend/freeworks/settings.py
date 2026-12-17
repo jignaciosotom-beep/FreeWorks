@@ -21,12 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'freeworks-local-development-only')
+SECRET_KEY = __import__('os').environ.get('DJANGO_SECRET_KEY', 'freeworks-local-development-only')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend']
 
 
 # Application definition
@@ -148,4 +148,5 @@ import os
 
 if os.path.isdir('/app/data'):
     DATABASES['default']['NAME'] = '/app/data/db.sqlite3'
+
 
